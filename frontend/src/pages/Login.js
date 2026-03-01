@@ -15,19 +15,22 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Redirect if already authenticated
-  useEffect(() => {
-    if (isAuthenticated()) {
-      const from = location.state?.from?.pathname || getDashboardRoute();
-      navigate(from, { replace: true });
-    }
-  }, [isAuthenticated, navigate, location, user]);
-
   const getDashboardRoute = () => {
     if (user?.role === 'donor') return '/donor/dashboard';
     if (user?.role === 'ngo') return '/ngo/dashboard';
+    if (user?.role === 'admin') return '/admin/dashboard';
     return '/';
   };
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    // Only check after auth is initialized
+    if (isAuthenticated() && user) {
+      const from = location.state?.from?.pathname || getDashboardRoute();
+      navigate(from, { replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.role, user?.id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

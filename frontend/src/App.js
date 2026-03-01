@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 
 // Components
@@ -17,6 +17,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import DonorDashboard from './pages/DonorDashboard';
 import NGODashboard from './pages/NGODashboard';
+import AdminDashboard from './pages/AdminDashboard';
 import AddItem from './pages/AddItem';
 
 // Styles
@@ -30,7 +31,13 @@ function App() {
   }
 
   return (
-    <Router>
+    <Router
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+      basename="/"
+    >
       <div className="App">
         <Header />
         <main className="main-content">
@@ -61,11 +68,31 @@ function App() {
               } 
             />
             <Route 
+              path="/admin/dashboard"        // 👈 add this
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <AdminDashboard />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
               path="/add-item" 
               element={
                 <ProtectedRoute requiredRole="donor">
                   <AddItem />
                 </ProtectedRoute>
+              } 
+            />
+            
+            {/* Catch-all route for 404 */}
+            <Route 
+              path="*" 
+              element={
+                <div className="container" style={{ paddingTop: '2rem', textAlign: 'center' }}>
+                  <h1>404 - Page Not Found</h1>
+                  <p>The page you're looking for doesn't exist.</p>
+                  <Link to="/" className="btn btn-primary">Go Home</Link>
+                </div>
               } 
             />
           </Routes>

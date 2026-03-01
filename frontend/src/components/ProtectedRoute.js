@@ -1,10 +1,16 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import LoadingSpinner from './LoadingSpinner';
 
 const ProtectedRoute = ({ children, requiredRole }) => {
-  const { isAuthenticated, hasRole, user } = useAuth();
+  const { isAuthenticated, hasRole, user, loading, isInitialized } = useAuth();
   const location = useLocation();
+
+  // Wait for auth to initialize before checking
+  if (!isInitialized || loading) {
+    return <LoadingSpinner />;
+  }
 
   // If not authenticated, redirect to login
   if (!isAuthenticated()) {

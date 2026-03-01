@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+// Authentication Middleware
 const auth = async (req, res, next) => {
   try {
     const token = req.header('Authorization')?.replace('Bearer ', '');
@@ -16,7 +17,7 @@ const auth = async (req, res, next) => {
       return res.status(401).json({ message: 'Token is not valid' });
     }
 
-    req.user = user;
+    req.user = user; // attach user to request
     next();
   } catch (error) {
     console.error('Auth middleware error:', error);
@@ -24,6 +25,7 @@ const auth = async (req, res, next) => {
   }
 };
 
+// Role-Based Authorization Middleware
 const requireRole = (roles) => {
   return (req, res, next) => {
     if (!req.user) {

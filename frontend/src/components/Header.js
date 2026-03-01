@@ -27,6 +27,15 @@ const Header = () => {
     return location.pathname === path ? 'active' : '';
   };
 
+  // ✅ Helper function to get dashboard route based on role
+  const getDashboardRoute = () => {
+    if (!user) return '/';
+    if (user.role === 'admin') return '/admin/dashboard';
+    if (user.role === 'donor') return '/donor/dashboard';
+    if (user.role === 'ngo') return '/ngo/dashboard';
+    return '/';
+  };
+
   return (
     <header className="header">
       <div className="container">
@@ -74,11 +83,16 @@ const Header = () => {
                     <div className="dropdown-content">
                       <div className="user-role">
                         <span className={`role-badge ${user?.role}`}>
-                          {user?.role === 'donor' ? 'Donor' : user?.role === 'ngo' ? 'NGO' : 'Admin'}
+                          {user?.role === 'donor'
+                            ? 'Donor'
+                            : user?.role === 'ngo'
+                            ? 'NGO'
+                            : 'Admin'}
                         </span>
                       </div>
+                      {/* ✅ Dynamic Dashboard link */}
                       <Link 
-                        to={user?.role === 'donor' ? '/donor/dashboard' : '/ngo/dashboard'} 
+                        to={getDashboardRoute()} 
                         className="dropdown-link"
                         onClick={closeMenu}
                       >

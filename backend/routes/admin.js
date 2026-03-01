@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
-const auth = require('../middleware/auth');
+const {auth} = require('../middleware/auth');
 
 // Middleware to check if user is admin
 const isAdmin = async (req, res, next) => {
@@ -100,7 +100,6 @@ router.put('/verify-ngo/:id', auth, isAdmin, async (req, res) => {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
-
 // Get admin dashboard stats
 router.get('/stats', auth, isAdmin, async (req, res) => {
   try {

@@ -181,7 +181,7 @@ const Register = () => {
                       placeholder={formData.role === 'ngo' ? 'Enter organization name' : 'Enter your full name'}
                       required
                     />
-                  </div>
+                  </div> 
                   <div className="form-group">
                     <label htmlFor="email" className="form-label">
                       <i className="fas fa-envelope"></i>
@@ -199,7 +199,7 @@ const Register = () => {
                     />
                   </div>
                 </div>
-
+                    
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="password" className="form-label">
@@ -217,6 +217,8 @@ const Register = () => {
                       required
                     />
                   </div>
+        
+                  
                   <div className="form-group">
                     <label htmlFor="confirmPassword" className="form-label">
                       <i className="fas fa-lock"></i>
@@ -268,7 +270,7 @@ const Register = () => {
                     />
                   </div>
                 </div>
-
+                
                 {/* NGO Specific Fields */}
                 {formData.role === 'ngo' && (
                   <>
@@ -322,7 +324,7 @@ const Register = () => {
                     </div>
                   </>
                 )}
-
+                
                 <div className="form-terms">
                   <label className="checkbox-container">
                     <input type="checkbox" required />

@@ -32,7 +32,7 @@ EcoDonate is a comprehensive donation platform that connects generous donors wit
 - MongoDB (v4.4 or higher)
 - npm or yarn package manager
 
-### Backend Setup
+
 
 1. **Navigate to backend directory**
    ```bash
